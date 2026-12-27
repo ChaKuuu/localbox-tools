@@ -60,6 +60,8 @@ def render_layout(
     domain = cfg["domain"].rstrip("/")
     canonical = f"{domain}{canonical_path}"
     pub_id = cfg.get("adsense_pub_id", "").strip()
+    gsc_token = cfg.get("google_site_verification", "").strip()
+    gsc_meta = f'<meta name="google-site-verification" content="{esc(gsc_token)}" />' if gsc_token else ""
     ld_html = ""
     if json_ld:
         ld_html = f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>'
@@ -70,6 +72,7 @@ def render_layout(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {gsc_meta}
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   {kw_meta}
