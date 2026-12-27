@@ -1,0 +1,272 @@
+[
+  {
+    "slug": "webp-to-png",
+    "category": "Image Tools",
+    "engine": "image_convert",
+    "config": {"targetMime": "image/png", "targetExt": "png", "accept": "image/webp,image/*"},
+    "name": "WebP to PNG Converter",
+    "title": "WebP to PNG Converter — Free, Offline & Zero Upload",
+    "description": "Convert WebP images to lossless PNG instantly inside your browser. No server uploads, 100% private, works offline.",
+    "keywords": "webp to png, convert webp to png, offline webp converter, private image converter",
+    "intro": "Convert modern WebP images into universally compatible PNG files with transparent background support. Everything runs locally on your device.",
+    "faqs": [
+      ["Are my WebP files uploaded to a server?", "No. Conversion runs 100% locally in your browser using HTML5 Canvas. Your images never leave your device."],
+      ["Does WebP to PNG keep transparency?", "Yes. PNG natively supports alpha transparency, so transparent regions in your WebP image are preserved."]
+    ]
+  },
+  {
+    "slug": "png-to-jpg",
+    "category": "Image Tools",
+    "engine": "image_convert",
+    "config": {"targetMime": "image/jpeg", "targetExt": "jpg", "accept": "image/png,image/*", "showQuality": true},
+    "name": "PNG to JPG Converter",
+    "title": "PNG to JPG Converter — Fast Browser-Only Tool",
+    "description": "Convert large PNG images to lightweight JPG files with adjustable quality. Runs locally in your browser with zero uploads.",
+    "keywords": "png to jpg, convert png to jpeg, shrink png size, offline png converter",
+    "intro": "Turn heavy PNG screenshots or graphics into compact JPG files with customizable compression quality.",
+    "faqs": [
+      ["What happens to transparent areas in PNG?", "Because JPG does not support transparency, transparent pixels are cleanly filled with a white background."],
+      ["What quality setting should I use?", "85% to 92% gives near-lossless visual quality while cutting file size by 60–80%."]
+    ]
+  },
+  {
+    "slug": "jpg-to-webp",
+    "category": "Image Tools",
+    "engine": "image_convert",
+    "config": {"targetMime": "image/webp", "targetExt": "webp", "accept": "image/jpeg,image/*", "showQuality": true},
+    "name": "JPG to WebP Converter",
+    "title": "JPG to WebP Converter — Optimize Images for Fast Websites",
+    "description": "Convert JPG photos to next-gen WebP format for faster website loading and better SEO. 100% client-side and private.",
+    "keywords": "jpg to webp, jpeg to webp, website image optimizer, core web vitals",
+    "intro": "Reduce image payload by 25–40% for better Core Web Vitals and faster page loads by converting JPG images to WebP.",
+    "faqs": [
+      ["Why convert JPG to WebP for websites?", "WebP delivers smaller file sizes at equivalent visual quality and is supported by all modern browsers."],
+      ["Is there any file count or size limit?", "No server limits apply because all processing happens locally in your browser memory."]
+    ]
+  },
+  {
+    "slug": "svg-to-png",
+    "category": "Image Tools",
+    "engine": "image_convert",
+    "config": {"targetMime": "image/png", "targetExt": "png", "accept": ".svg,image/svg+xml", "showResize": true},
+    "name": "SVG to PNG Converter",
+    "title": "SVG to PNG Converter — Export High-Res Raster Icons Locally",
+    "description": "Render vector SVG files to crisp high-resolution PNG images at any custom width or height right in your browser.",
+    "keywords": "svg to png, vector to png, export svg as png, high res svg converter",
+    "intro": "Export scalable SVG logos and icons into pixel-perfect PNG images with optional custom dimensions.",
+    "faqs": [
+      ["Can I upscale an SVG before exporting to PNG?", "Yes. Enter any target width in pixels and the vector will be rasterized cleanly at that resolution."],
+      ["Are my brand logos kept private?", "Yes. The SVG file is rendered directly on your device and never transmitted over the network."]
+    ]
+  },
+  {
+    "slug": "image-compressor",
+    "category": "Image Tools",
+    "engine": "image_convert",
+    "config": {"targetMime": "image/jpeg", "targetExt": "jpg", "accept": "image/*", "showQuality": true, "defaultQuality": 0.75},
+    "name": "Image Compressor",
+    "title": "Online Image Compressor — Shrink Photo File Size Locally",
+    "description": "Compress JPG, PNG, and WebP photos locally in your browser. See before/after file size savings immediately with zero uploads.",
+    "keywords": "image compressor, compress photo online, reduce image kb, private photo compressor",
+    "intro": "Quickly shrink image file size for email attachments, web forms, and faster pages while viewing exact byte savings.",
+    "faqs": [
+      ["How much can I shrink an image?", "Depending on the original format and quality slider, most photos compress by 50–85%."],
+      ["Is it safe for ID photos or private documents?", "Yes. Processing is 100% browser-side so sensitive photos never touch a third-party server."]
+    ]
+  },
+  {
+    "slug": "image-resizer",
+    "category": "Image Tools",
+    "engine": "image_convert",
+    "config": {"targetMime": "image/png", "targetExt": "png", "accept": "image/*", "showResize": true, "showQuality": true},
+    "name": "Image Resizer",
+    "title": "Free Image Resizer — Resize Photos to Exact Pixels Offline",
+    "description": "Resize any image to exact pixel width and height while maintaining aspect ratio. 100% local browser processing.",
+    "keywords": "image resizer, resize photo pixels, crop and resize online, social media image size",
+    "intro": "Scale photos cleanly to exact pixel dimensions for social media covers, thumbnails, or application uploads.",
+    "faqs": [
+      ["Does it keep the original aspect ratio?", "Yes. Leave either width or height blank (or keep aspect lock enabled) to prevent distortion."],
+      ["Which image formats are supported?", "Any format your browser can display: PNG, JPG, WebP, GIF, BMP, and SVG."]
+    ]
+  },
+  {
+    "slug": "json-formatter",
+    "category": "Developer & Data",
+    "engine": "json_formatter",
+    "config": {},
+    "name": "JSON Formatter & Validator",
+    "title": "JSON Formatter, Beautifier & Validator — 100% Client-Side",
+    "description": "Format, minify, and validate JSON payloads instantly in your browser. Safe for private API keys and production data.",
+    "keywords": "json formatter, json validator, json beautifier, minify json online",
+    "intro": "Pretty-print unreadable minified JSON, validate syntax errors, or compact JSON into a single line locally.",
+    "faqs": [
+      ["Is it safe to paste sensitive API responses?", "Yes. Everything runs in local JavaScript with zero telemetry or network requests."],
+      ["Can I minify formatted JSON back to one line?", "Yes. Click 'Minify JSON' to strip all unnecessary whitespace."]
+    ]
+  },
+  {
+    "slug": "json-to-csv",
+    "category": "Developer & Data",
+    "engine": "json_to_csv",
+    "config": {},
+    "name": "JSON to CSV Converter",
+    "title": "JSON to CSV Converter — Export JSON Arrays to Excel CSV",
+    "description": "Convert JSON arrays into clean, Excel-ready CSV files directly in your browser. Supports nested keys and instant .csv download.",
+    "keywords": "json to csv, convert json to excel, json array to csv, offline json csv",
+    "intro": "Turn structured JSON arrays into clean comma-separated spreadsheets ready for Excel or Google Sheets.",
+    "faqs": [
+      ["What JSON structure is supported?", "Pass an array of JSON objects (e.g. [{\"name\":\"Alice\",\"age\":30}]). All unique keys automatically become CSV columns."],
+      ["Are commas and quotes inside values escaped?", "Yes. Values containing commas, quotes, or newlines are properly RFC 4180 escaped."]
+    ]
+  },
+  {
+    "slug": "csv-to-json",
+    "category": "Developer & Data",
+    "engine": "csv_to_json",
+    "config": {},
+    "name": "CSV to JSON Converter",
+    "title": "CSV to JSON Converter — Parse Spreadsheets to JSON Locally",
+    "description": "Convert CSV text into formatted JSON arrays instantly inside your browser. Handles quoted fields and zero server upload.",
+    "keywords": "csv to json, parse csv online, spreadsheet to json, private csv converter",
+    "intro": "Paste any CSV table with headers and convert it into a clean, indented JSON array for APIs or scripts.",
+    "faqs": [
+      ["Does it handle quoted fields containing commas?", "Yes. The built-in RFC 4180 parser preserves commas and escaped quotes inside quoted cells."],
+      ["Is my spreadsheet data sent anywhere?", "No. All parsing happens locally in browser memory."]
+    ]
+  },
+  {
+    "slug": "base64-encode-decode",
+    "category": "Developer & Data",
+    "engine": "base64",
+    "config": {},
+    "name": "Base64 Encoder & Decoder",
+    "title": "Base64 Encoder & Decoder — Full UTF-8 Support Offline",
+    "description": "Encode text to Base64 or decode Base64 strings back to readable UTF-8 text instantly in your browser.",
+    "keywords": "base64 encode, base64 decode, utf8 base64 converter, offline base64 tool",
+    "intro": "Safely encode and decode Base64 strings with full Unicode/UTF-8 character support (including Chinese, emojis, and symbols).",
+    "faqs": [
+      ["Why do some Base64 tools fail on Chinese or emoji characters?", "Naive browser atob/btoa functions only support Latin-1. This tool uses TextEncoder/TextDecoder for full UTF-8 safety."],
+      ["Is Base64 encryption?", "No. Base64 is an encoding scheme for safe transport, not cryptographic encryption."]
+    ]
+  },
+  {
+    "slug": "url-encode-decode",
+    "category": "Developer & Data",
+    "engine": "url_codec",
+    "config": {},
+    "name": "URL Encoder & Decoder",
+    "title": "URL Encoder & Decoder — Percent-Encode Query Strings Locally",
+    "description": "Encode special characters for safe URLs or decode percent-encoded query strings instantaneously in your browser.",
+    "keywords": "url encode, url decode, percent encoding tool, query string decoder",
+    "intro": "Cleanly encode query parameters with encodeURIComponent or decode messy percent-encoded URLs.",
+    "faqs": [
+      ["When should I URL-encode text?", "Whenever passing user text, URLs, or non-ASCII characters inside a query string parameter."],
+      ["Does it run offline?", "Yes, it uses native JavaScript codecs with zero server calls."]
+    ]
+  },
+  {
+    "slug": "unix-timestamp-converter",
+    "category": "Developer & Data",
+    "engine": "timestamp",
+    "config": {},
+    "name": "Unix Timestamp Converter",
+    "title": "Unix Timestamp Converter — Epoch Seconds & Milliseconds to Date",
+    "description": "Convert Unix epoch timestamps (seconds or milliseconds) to human-readable UTC and local dates, and vice versa.",
+    "keywords": "unix timestamp converter, epoch converter, milliseconds to date, iso 8601 converter",
+    "intro": "Quickly inspect Unix epoch timestamps from logs, databases, and APIs in both UTC and your local timezone.",
+    "faqs": [
+      ["Does it auto-detect seconds vs milliseconds?", "Yes. 10-digit numbers are treated as seconds and 13-digit numbers as milliseconds automatically."],
+      ["What is the Unix epoch?", "It is the number of seconds elapsed since January 1, 1970 00:00:00 UTC."]
+    ]
+  },
+  {
+    "slug": "uuid-generator",
+    "category": "Developer & Data",
+    "engine": "uuid_gen",
+    "config": {},
+    "name": "UUID v4 Generator",
+    "title": "Bulk UUID v4 Generator — Cryptographically Secure & Instant",
+    "description": "Generate 1 to 100 cryptographically random UUID v4 identifiers locally using the Web Crypto API.",
+    "keywords": "uuid generator, guid generator, bulk uuid v4, random uuid online",
+    "intro": "Generate collision-resistant RFC 4122 Version 4 UUIDs in bulk with one-click copy.",
+    "faqs": [
+      ["How random are these UUIDs?", "They are generated with your browser's native crypto.randomUUID() backed by the OS CSPRNG."],
+      ["Can I generate uppercase or no-hyphen UUIDs?", "Yes. Toggle formatting options right above the output box."]
+    ]
+  },
+  {
+    "slug": "password-generator",
+    "category": "Security & Text",
+    "engine": "password_gen",
+    "config": {},
+    "name": "Strong Password Generator",
+    "title": "Strong Random Password Generator — Offline Web Crypto Tool",
+    "description": "Create uncrackable random passwords locally with Web Crypto API. Customize length, symbols, numbers, and copy in one click.",
+    "keywords": "password generator, strong random password, offline password creator, secure password",
+    "intro": "Generate high-entropy passwords locally using cryptographic randomness—never transmitted or logged anywhere.",
+    "faqs": [
+      ["Are generated passwords stored anywhere?", "Never. They exist only in your browser tab until you close or refresh it."],
+      ["What password length is recommended?", "At least 16 characters mixing uppercase, lowercase, numbers, and symbols."]
+    ]
+  },
+  {
+    "slug": "word-counter",
+    "category": "Security & Text",
+    "engine": "word_counter",
+    "config": {},
+    "name": "Word & Character Counter",
+    "title": "Word Counter & Reading Time Calculator — Free Online Tool",
+    "description": "Count words, characters, Chinese/CJK characters, sentences, paragraphs, and estimated reading time in real time.",
+    "keywords": "word counter, character counter, reading time calculator, text length checker",
+    "intro": "Analyze essays, social posts, and SEO meta descriptions with live word, character, and reading-time metrics.",
+    "faqs": [
+      ["Does it count both English words and Chinese characters?", "Yes. It handles English word boundaries as well as CJK characters accurately."],
+      ["How is reading time estimated?", "Based on an average adult reading speed of ~220 words per minute."]
+    ]
+  },
+  {
+    "slug": "case-converter",
+    "category": "Security & Text",
+    "engine": "case_converter",
+    "config": {},
+    "name": "Text Case Converter",
+    "title": "Text Case Converter — Title Case, camelCase, snake_case & More",
+    "description": "Transform text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, and kebab-case instantly.",
+    "keywords": "case converter, title case converter, camelcase to snakecase, uppercase lowercase tool",
+    "intro": "Fix accidental CAPS LOCK or convert variable names and headlines between common naming conventions in one click.",
+    "faqs": [
+      ["Which programming naming styles are supported?", "camelCase, PascalCase, snake_case, and kebab-case are all supported alongside standard prose cases."],
+      ["Is there a text length limit?", "No practical limit—even multi-thousand-line text converts instantaneously."]
+    ]
+  },
+  {
+    "slug": "text-diff",
+    "category": "Security & Text",
+    "engine": "text_diff",
+    "config": {},
+    "name": "Text Diff Checker",
+    "title": "Online Text Diff Checker — Compare Two Texts Side-by-Side Locally",
+    "description": "Compare two pieces of text, config files, or code snippets line-by-line to spot additions and removals privately in your browser.",
+    "keywords": "text diff checker, compare two texts, online diff tool, private file compare",
+    "intro": "Paste original and modified text to highlight added, removed, and unchanged lines instantly.",
+    "faqs": [
+      ["Can I compare confidential contracts or .env files?", "Yes. Comparison runs locally in your browser so private text is never uploaded."],
+      ["How does the comparison work?", "It computes a line-by-line Longest Common Subsequence (LCS) diff with color-coded output."]
+    ]
+  },
+  {
+    "slug": "hex-to-rgb",
+    "category": "Design & Web",
+    "engine": "color_converter",
+    "config": {},
+    "name": "HEX to RGB / HSL Color Converter",
+    "title": "HEX to RGB & HSL Color Converter — Live CSS Color Picker",
+    "description": "Convert HEX color codes to RGB, RGBA, and HSL CSS values with a live interactive color preview.",
+    "keywords": "hex to rgb, rgb to hex, hsl color converter, css color picker",
+    "intro": "Instantly translate web design colors between HEX, RGB, and HSL formats with one-click CSS copy.",
+    "faqs": [
+      ["Does it support 3-digit shorthand HEX like #f60?", "Yes. Both 3-digit and 6-digit HEX codes are parsed automatically."],
+      ["Can I pick a color visually?", "Yes. Use the built-in color swatch picker to adjust colors and copy CSS snippets."]
+    ]
+  }
+]
