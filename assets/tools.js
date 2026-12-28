@@ -516,6 +516,221 @@
     );
   }
 
+  // 14. JWT Decoder
+  function mountJwtDecoder(root) {
+    const input = el("textarea", { class: "code-box", placeholder: "Paste a JWT (eyJhbGciOi...) here..." });
+    const output = el("textarea", { class: "code-box", readonly: "true", placeholder: "Decoded header and payload will appear here..." });
+    const status = el("div", { class: "status-bar" }, "Note: this tool decodes only — it does NOT verify the token signature.");
+    function b64UrlDecode(part) {
+      let s = part.replace(/-/g, "+").replace(/_/g, "/");
+      while (s.length % 4) s += "=";
+      const bin = atob(s);
+      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+    function timeLine(label, secs) {
+      if (typeof secs !== "number") return null;
+      const d = new Date(secs * 1000);
+      return label + ": " + d.toLocaleString() + " (" + d.toISOString() + ")";
+    }
+    function decode() {
+      const token = input.value.trim();
+      if (!token) { status.className = "status-bar status-err"; status.textContent = "Paste a JWT first."; return; }
+      const parts = token.split(".");
+      if (parts.length !== 3) {
+        status.className = "status-bar status-err";
+        status.textContent = "Invalid JWT: expected 3 parts separated by dots, got " + parts.length + ".";
+        return;
+      }
+      try {
+        const header = JSON.parse(b64UrlDecode(parts[0]));
+        const payload = JSON.parse(b64UrlDecode(parts[1]));
+        const lines = [
+          "HEADER",
+          JSON.stringify(header, null, 2),
+          "",
+          "PAYLOAD",
+          JSON.stringify(payload, null, 2),
+        ];
+        const times = [timeLine("Issued at (iat)", payload.iat), timeLine("Expires (exp)", payload.exp), timeLine("Not before (nbf)", payload.nbf)].filter(Boolean);
+        if (times.length) lines.push("", "TIMES", ...times);
+        output.value = lines.join("\n");
+        if (typeof payload.exp === "number" && payload.exp * 1000 < Date.now()) {
+          status.className = "status-bar status-err";
+          status.textContent = "Decoded locally. This token is EXPIRED. Signature was not verified.";
+        } else {
+          status.className = "status-bar status-ok";
+          status.textContent = "Decoded locally. Signature was not verified — do not trust these claims blindly.";
+        }
+      } catch (e) {
+        status.className = "status-bar status-err";
+        status.textContent = "Could not decode this token: " + e.message;
+      }
+    }
+    root.append(
+      el("div", { class: "split-grid" }, [input, output]),
+      el("div", { class: "controls-row" }, [
+        el("button", { class: "btn btn-primary", onclick: decode }, "Decode JWT"),
+        el("button", { class: "btn", onclick: () => copyText(output.value, status) }, "Copy Result"),
+      ]),
+      status
+    );
+  }
+
+  // 15. Remove Duplicate Lines
+  function mountRemoveDupLines(root) {
+    const input = el("textarea", { class: "code-box", placeholder: "Paste lines here, one per line..." });
+    const output = el("textarea", { class: "code-box", readonly: "true", placeholder: "Unique lines will appear here..." });
+    const ignoreCaseChk = el("input", { type: "checkbox" });
+    const dropBlankChk = el("input", { type: "checkbox", checked: "true" });
+    const status = el("div", { class: "status-bar" }, "Paste text and click Remove Duplicates.");
+    function run() {
+      const raw = input.value;
+      const lines = raw === "" ? [] : raw.split(/\r\n|\r|\n/);
+      const seen = new Set();
+      const kept = [];
+      lines.forEach((line) => {
+        if (dropBlankChk.checked && line.trim() === "") return;
+        const key = ignoreCaseChk.checked ? line.toLowerCase() : line;
+        if (seen.has(key)) return;
+        seen.add(key);
+        kept.push(line);
+      });
+      output.value = kept.join("\n");
+      status.className = "status-bar status-ok";
+      status.textContent = `Before: ${lines.length} lines → After: ${kept.length} lines (removed ${lines.length - kept.length}).`;
+    }
+    root.append(
+      el("div", { class: "split-grid" }, [input, output]),
+      el("div", { class: "controls-row" }, [
+        el("label", {}, [ignoreCaseChk, " Ignore case"]),
+        el("label", {}, [dropBlankChk, " Remove blank lines"]),
+        el("button", { class: "btn btn-primary", onclick: run }, "Remove Duplicates"),
+        el("button", { class: "btn", onclick: () => copyText(output.value, status) }, "Copy Result"),
+      ]),
+      status
+    );
+  }
+
+  // 16. Lorem Ipsum Generator
+  function mountLoremIpsum(root) {
+    const WORDS = ("lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum perspiciatis unde omnis iste natus error voluptatem accusantium doloremque laudantium totam rem aperiam eaque ipsa quae ab illo inventore veritatis quasi architecto beatae vitae dicta explicabo nemo enim ipsam voluptatem quia voluptas aspernatur odit aut fugit consequuntur magni dolores eos ratione sequi nesciunt neque porro quisquam numquam eius modi tempora incidunt magnam quaerat").split(" ");
+    const modeSel = el("select", { class: "field field-inline" }, [
+      el("option", { value: "paragraphs" }, "Paragraphs"),
+      el("option", { value: "sentences" }, "Sentences"),
+      el("option", { value: "words" }, "Words"),
+    ]);
+    const countIn = el("input", { class: "field field-inline", type: "number", min: "1", max: "10000", value: "3" });
+    const out = el("textarea", { class: "code-box", readonly: "true" });
+    const status = el("div", { class: "status-bar" }, "");
+    const pick = () => WORDS[Math.floor(Math.random() * WORDS.length)];
+    function sentence() {
+      const n = 6 + Math.floor(Math.random() * 10);
+      const words = Array.from({ length: n }, pick);
+      words[0] = words[0][0].toUpperCase() + words[0].slice(1);
+      return words.join(" ") + ".";
+    }
+    function gen() {
+      const mode = modeSel.value;
+      const count = Math.min(10000, Math.max(1, parseInt(countIn.value, 10) || 1));
+      if (mode === "words") {
+        out.value = Array.from({ length: count }, pick).join(" ");
+      } else if (mode === "sentences") {
+        out.value = Array.from({ length: count }, sentence).join(" ");
+      } else {
+        const paras = [];
+        for (let p = 0; p < count; p++) {
+          const sCount = 3 + Math.floor(Math.random() * 4);
+          let para = Array.from({ length: sCount }, sentence).join(" ");
+          if (p === 0) para = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. " + para;
+          paras.push(para);
+        }
+        out.value = paras.join("\n\n");
+      }
+      const wc = out.value.trim() ? out.value.trim().split(/\s+/).length : 0;
+      status.className = "status-bar status-ok";
+      status.textContent = `Generated ${count} ${mode} (${wc} words) locally.`;
+    }
+    gen();
+    root.append(
+      el("div", { class: "controls-row" }, [
+        el("label", {}, ["Mode: ", modeSel]),
+        el("label", {}, ["Count: ", countIn]),
+        el("button", { class: "btn btn-primary", onclick: gen }, "Generate"),
+        el("button", { class: "btn", onclick: () => copyText(out.value, status) }, "Copy Text"),
+      ]),
+      out,
+      status
+    );
+  }
+
+  // 17. Favicon Generator
+  function mountFaviconGen(root) {
+    const SIZES = [16, 32, 48, 180];
+    const fileInput = el("input", { type: "file", accept: "image/*", style: "display:none" });
+    const dropzone = el("div", { class: "dropzone" }, [
+      el("div", { style: "font-weight:700;font-size:1.05rem;margin-bottom:6px" }, "Drop a logo image here or click to choose"),
+      el("div", { style: "color:#64748b;font-size:0.88rem" }, "Generates 16 / 32 / 48 / 180px PNG favicons locally — zero uploads"),
+    ]);
+    const status = el("div", { class: "status-bar" }, "Waiting for image...");
+    const results = el("div", { style: "display:flex;flex-wrap:wrap;gap:18px;margin-top:14px" });
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener("change", () => { if (fileInput.files[0]) loadFile(fileInput.files[0]); });
+    function loadFile(file) {
+      if (!file.type || !file.type.startsWith("image/")) {
+        status.className = "status-bar status-err";
+        status.textContent = "That file is not an image. Please choose a PNG, JPG, WebP, or similar image file.";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => render(img, file);
+        img.onerror = () => { status.className = "status-bar status-err"; status.textContent = "Could not decode this image file."; };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function render(img, file) {
+      results.innerHTML = "";
+      const side = Math.min(img.naturalWidth, img.naturalHeight);
+      const sx = (img.naturalWidth - side) / 2;
+      const sy = (img.naturalHeight - side) / 2;
+      SIZES.forEach((size) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+        const preview = el("img", {
+          src: canvas.toDataURL("image/png"),
+          alt: size + "x" + size + " favicon preview",
+          style: "width:" + Math.max(size, 48) + "px;height:" + Math.max(size, 48) + "px;image-rendering:auto;border:1px solid #e2e8f0;border-radius:6px;background:#fff",
+        });
+        const btn = el("button", { class: "btn", onclick: () => {
+          canvas.toBlob((blob) => { if (blob) downloadBlob(blob, "favicon-" + size + "x" + size + ".png"); }, "image/png");
+        } }, "Download " + size + "px");
+        results.appendChild(el("div", { style: "display:flex;flex-direction:column;align-items:center;gap:8px" }, [
+          preview,
+          el("div", { style: "font-size:0.85rem;color:#475569" }, size + "×" + size + (size === 180 ? " (Apple touch)" : "")),
+          btn,
+        ]));
+      });
+      status.className = "status-bar status-ok";
+      status.textContent = "Generated 4 favicon sizes from " + file.name + " (" + img.naturalWidth + "×" + img.naturalHeight + "). Click a size to download its PNG.";
+    }
+    root.append(fileInput, dropzone, status, results);
+  }
+
   // Home search filter
   const homeSearch = document.getElementById("home-search");
   if (homeSearch) {
@@ -547,6 +762,10 @@
       case_converter: mountCaseConverter,
       text_diff: mountTextDiff,
       color_converter: mountColor,
+      jwt_decoder: mountJwtDecoder,
+      remove_dup_lines: mountRemoveDupLines,
+      lorem_ipsum: mountLoremIpsum,
+      favicon_gen: mountFaviconGen,
     };
     if (map[engine]) map[engine](app, cfg);
   }
