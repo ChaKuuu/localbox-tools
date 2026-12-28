@@ -81,6 +81,15 @@ def render_layout(
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{esc(canonical)}">
+  <meta property="og:site_name" content="{esc(cfg["site_name"])}">
+  <meta property="og:image" content="{esc(domain)}/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{esc(title)}">
+  <meta name="twitter:description" content="{esc(description)}">
+  <meta name="twitter:image" content="{esc(domain)}/assets/og-image.png">
+  <link rel="icon" href="{rel_root}assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{rel_root}assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="{rel_root}assets/apple-touch-icon.png">
   <link rel="stylesheet" href="{rel_root}assets/style.css">
   {adsense_head(pub_id)}
   {ld_html}
@@ -88,14 +97,14 @@ def render_layout(
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="{rel_root}index.html">
+      <a class="brand" href="{rel_root or './'}">
         <span class="brand-badge">LB</span>
         <span>{esc(cfg["site_name"])}</span>
       </a>
       <nav class="nav-links">
-        <a href="{rel_root}index.html">All Tools</a>
-        <a href="{rel_root}about/index.html">About</a>
-        <a href="{rel_root}privacy/index.html">Privacy</a>
+        <a href="{rel_root or './'}">All Tools</a>
+        <a href="{rel_root}about/">About</a>
+        <a href="{rel_root}privacy/">Privacy</a>
       </nav>
     </div>
   </header>
@@ -106,8 +115,8 @@ def render_layout(
     <div class="container footer-inner">
       <div>&copy; {cfg["year"]} {esc(cfg["site_name"])}. All tools run 100% locally in your browser.</div>
       <div>
-        <a href="{rel_root}about/index.html">About</a> &middot;
-        <a href="{rel_root}privacy/index.html">Privacy Policy</a> &middot;
+        <a href="{rel_root}about/">About</a> &middot;
+        <a href="{rel_root}privacy/">Privacy Policy</a> &middot;
         <a href="{rel_root}sitemap.xml">Sitemap</a>
       </div>
     </div>
@@ -126,7 +135,7 @@ def build_home(cfg: dict[str, Any], tools: list[dict[str, Any]]) -> str:
     sections: list[str] = []
     for cat, items in by_cat.items():
         cards = "\n".join(
-            f'<a class="tool-card" href="tools/{esc(t["slug"])}/index.html">'
+            f'<a class="tool-card" href="tools/{esc(t["slug"])}/">'
             f'<h3>{esc(t["name"])}</h3>'
             f'<p>{esc(t["description"])}</p>'
             f'</a>'
@@ -139,26 +148,75 @@ def build_home(cfg: dict[str, Any], tools: list[dict[str, Any]]) -> str:
             f'</section>'
         )
 
+    home_faqs = [
+        ("Are LocalBox Tools really free?",
+         "Yes. Every tool is free to use with no sign-up, no watermarks, and no file-size paywalls. There is no account to create and nothing to install."),
+        ("Do my files get uploaded to a server?",
+         "No. All processing happens locally in your browser using HTML5 Canvas, the File API, and Web Crypto. Your images, spreadsheets, and text never leave your device, which makes these tools safe for private photos, work documents, and API payloads."),
+        ("Do the tools work offline?",
+         "Once a tool page has loaded, the conversion itself needs no network connection, so you can keep working on a plane, on a train, or behind a strict firewall. Just keep the tab open."),
+        ("Which tools are included?",
+         "Image converters and editors (WebP/PNG/JPG/SVG, compression, resizing), developer utilities (JSON formatter, Base64 and URL encode/decode, UUID and password generators, Unix timestamp converter), text tools (word counter, case converter, text diff), and a HEX/RGB/HSL color converter."),
+        ("Is LocalBox Tools safe for sensitive files?",
+         "Because nothing is uploaded, there is no server copy to leak, log, or retain. Close the tab and the data is gone. That zero-upload design is the whole point of LocalBox Tools."),
+    ]
+    faq_html = "".join(
+        f'<div class="faq-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in home_faqs
+    )
+    domain = cfg["domain"].rstrip("/")
+    json_ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": cfg["site_name"],
+            "url": domain + "/",
+            "description": cfg["tagline"],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": q,
+                 "acceptedAnswer": {"@type": "Answer", "text": a}}
+                for q, a in home_faqs
+            ],
+        },
+    ]
+
     body = f"""
     <section class="hero">
       <div class="privacy-pill">&#128274; 100% Client-Side &middot; Zero File Uploads &middot; Free Forever</div>
-      <h1>{esc(cfg["site_name"])}</h1>
-      <p>{esc(cfg["tagline"])}</p>
+      <h1>{esc(cfg["site_name"])} — Free Offline Browser Tools, Zero Upload</h1>
+      <p>{esc(cfg["tagline"])}. Convert images, format JSON, generate passwords and more — everything runs locally in your browser, so your files never leave your device.</p>
       <div class="search-wrap">
         <input id="home-search" class="search-input" type="search" placeholder="Search {len(tools)} tools (e.g. webp, json, csv, password, diff)..." aria-label="Search tools">
       </div>
     </section>
     {ad_slot_html(cfg.get("adsense_pub_id", ""), "Top Banner")}
     {"".join(sections)}
+    <section class="content-card">
+      <h2>Why zero-upload tools?</h2>
+      <p>Most online converters ask you to upload your files to a remote server first. That means waiting for uploads and downloads, trusting a stranger with your private photos or work documents, and hoping the server really deletes your data afterwards. {esc(cfg["site_name"])} takes the opposite approach: every tool on this page runs 100% locally in your browser using standard HTML5, Canvas, and Web Crypto APIs.</p>
+      <p>Need to turn a WebP screenshot into a PNG for a report, compress a photo before emailing it, pretty-print a JSON payload from an API, or generate a strong password? Pick a tool above and it works instantly — no upload queue, no sign-up, no watermark, and no copy of your file sitting on someone else's server. Because the processing is local, the tools also keep working on slow or restricted networks once the page has loaded.</p>
+      <p>The collection covers the everyday jobs people usually search for one at a time: image format conversion (WebP, PNG, JPG, SVG), image compression and resizing, JSON and CSV conversion and formatting, Base64 and URL encoding, UUID and password generation, Unix timestamp conversion, word counting, case conversion, text diffing, and HEX/RGB/HSL color conversion. Bookmark this page and you have a private toolbox that is always one click away.</p>
+    </section>
+    <section class="content-card">
+      <h2>Frequently Asked Questions</h2>
+      {faq_html}
+    </section>
     """
     return render_layout(
         cfg=cfg,
         title=f'{cfg["site_name"]} — Free Offline Browser Tools (Zero Upload)',
-        description=cfg["tagline"],
+        description=(
+            f'Free offline browser tools with zero uploads: WebP to PNG, image compressor, '
+            f'JSON formatter, password generator and {len(tools)} more. Files never leave your device.'
+        ),
         canonical_path="/",
         body_html=body,
         rel_root="",
         keywords="online tools, webp to png, json formatter, csv to json, image compressor, offline browser tools",
+        json_ld=json_ld,
     )
 
 
@@ -172,7 +230,7 @@ def build_tool_page(cfg: dict[str, Any], tool: dict[str, Any], all_tools: list[d
         related += [t for t in all_tools if t["slug"] != tool["slug"] and t not in related][: 4 - len(related)]
 
     related_html = "".join(
-        f'<a class="related-chip" href="../{esc(r["slug"])}/index.html">{esc(r["name"])}</a>'
+        f'<a class="related-chip" href="../{esc(r["slug"])}/">{esc(r["name"])}</a>'
         for r in related[:6]
     )
 
@@ -209,7 +267,7 @@ def build_tool_page(cfg: dict[str, Any], tool: dict[str, Any], all_tools: list[d
     cfg_attr = esc(json.dumps(tool.get("config", {}), ensure_ascii=False))
     body = f"""
     <div class="breadcrumb">
-      <a href="../../index.html">Home</a> / {esc(tool["category"])} / {esc(tool["name"])}
+      <a href="../../">Home</a> / {esc(tool["category"])} / {esc(tool["name"])}
     </div>
     <div class="tool-header">
       <h1>{esc(tool["name"])}</h1>
@@ -246,7 +304,7 @@ def build_tool_page(cfg: dict[str, Any], tool: dict[str, Any], all_tools: list[d
 
 def build_static_info_pages(cfg: dict[str, Any]) -> dict[str, str]:
     about_body = f"""
-    <div class="breadcrumb"><a href="../index.html">Home</a> / About</div>
+    <div class="breadcrumb"><a href="../">Home</a> / About</div>
     <section class="content-card">
       <h1>About {esc(cfg["site_name"])}</h1>
       <p>{esc(cfg["site_name"])} is a collection of fast, privacy-first browser utilities built for developers, designers, writers, and everyday office tasks.</p>
@@ -255,7 +313,7 @@ def build_static_info_pages(cfg: dict[str, Any]) -> dict[str, str]:
     </section>
     """
     privacy_body = f"""
-    <div class="breadcrumb"><a href="../index.html">Home</a> / Privacy Policy</div>
+    <div class="breadcrumb"><a href="../">Home</a> / Privacy Policy</div>
     <section class="content-card">
       <h1>Privacy Policy</h1>
       <p><strong>Zero File Upload Guarantee:</strong> All image conversions, JSON/CSV transformations, password generation, and text comparisons on {esc(cfg["site_name"])} execute strictly inside your local web browser. No user input files or text are sent to our servers.</p>
@@ -291,6 +349,7 @@ def main() -> int:
         shutil.rmtree(DIST_DIR)
     DIST_DIR.mkdir(parents=True)
     shutil.copytree(ASSETS_DIR, DIST_DIR / "assets")
+    shutil.copy(ASSETS_DIR / "favicon.ico", DIST_DIR / "favicon.ico")
 
     urls: list[str] = ["/"]
     (DIST_DIR / "index.html").write_text(build_home(cfg, tools), encoding="utf-8")
