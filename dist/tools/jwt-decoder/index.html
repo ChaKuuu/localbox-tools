@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="nR_DwYfm8oJNPs8xNK_lm68EjD6hM93bkE6nfeMtaOw" />
+  <title>JWT Decoder — Decode Token Header &amp; Payload Locally | LocalBox Tools</title>
+  <meta name="description" content="Decode JWT header and payload locally in your browser. Free, no upload — your token never leaves this tab. Shows expiry at a glance.">
+  <meta name="keywords" content="jwt decoder, decode jwt token, jwt payload viewer, jwt expiry checker, offline jwt tool">
+  <link rel="canonical" href="https://chakuuu.github.io/localbox-tools/tools/jwt-decoder/">
+  <meta property="og:title" content="JWT Decoder — Decode Token Header &amp; Payload Locally | LocalBox Tools">
+  <meta property="og:description" content="Decode JWT header and payload locally in your browser. Free, no upload — your token never leaves this tab. Shows expiry at a glance.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chakuuu.github.io/localbox-tools/tools/jwt-decoder/">
+  <meta property="og:site_name" content="LocalBox Tools">
+  <meta property="og:image" content="https://chakuuu.github.io/localbox-tools/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JWT Decoder — Decode Token Header &amp; Payload Locally | LocalBox Tools">
+  <meta name="twitter:description" content="Decode JWT header and payload locally in your browser. Free, no upload — your token never leaves this tab. Shows expiry at a glance.">
+  <meta name="twitter:image" content="https://chakuuu.github.io/localbox-tools/assets/og-image.png">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../assets/style.css">
+  
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "JWT Decoder", "url": "https://chakuuu.github.io/localbox-tools/tools/jwt-decoder/", "description": "Decode JWT header and payload locally in your browser. Free, no upload — your token never leaves this tab. Shows expiry at a glance.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my token uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Decoding runs 100% locally in your browser with Base64URL decoding. Your token never leaves this tab."}}, {"@type": "Question", "name": "Is this JWT decoder free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, completely free with no sign-up, no limits, and no uploads."}}, {"@type": "Question", "name": "Does it verify the token signature?", "acceptedAnswer": {"@type": "Answer", "text": "No. This tool only decodes the header and payload for inspection. It does not verify the signature, so never trust claims from an unverified token."}}, {"@type": "Question", "name": "What do exp and iat mean?", "acceptedAnswer": {"@type": "Answer", "text": "exp is the expiration time and iat is the issued-at time, both stored as Unix epoch seconds. The tool converts them to readable dates and flags expired tokens."}}, {"@type": "Question", "name": "Why does my token fail to decode?", "acceptedAnswer": {"@type": "Answer", "text": "A valid JWT has three Base64URL parts separated by dots. Truncated tokens, extra whitespace inside the token, or encrypted JWE tokens cannot be decoded this way."}}]}]</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-badge">LB</span>
+        <span>LocalBox Tools</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../../">All Tools</a>
+        <a href="../../about/">About</a>
+        <a href="../../privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+    <div class="breadcrumb">
+      <a href="../../">Home</a> / Developer &amp; Data / JWT Decoder
+    </div>
+    <div class="tool-header">
+      <h1>JWT Decoder</h1>
+      <p>Paste a JSON Web Token to inspect its header and payload claims, including issued-at and expiry times, without sending the token anywhere.</p>
+    </div>
+    <section class="workspace-card">
+      <div id="tool-app" data-engine="jwt_decoder" data-config="{}"></div>
+    </section>
+    
+    <section class="content-card">
+      <h2>Why use JWT Decoder locally?</h2>
+      <p>Unlike traditional online converters that upload your images, spreadsheets, or API payloads to remote cloud servers, <strong>LocalBox Tools</strong> executes every operation inside your browser using native Web APIs. That means instant speed, zero upload wait times, and complete privacy.</p>
+    </section>
+    <section class="content-card">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item"><h3>Is my token uploaded to a server?</h3><p>No. Decoding runs 100% locally in your browser with Base64URL decoding. Your token never leaves this tab.</p></div><div class="faq-item"><h3>Is this JWT decoder free?</h3><p>Yes, completely free with no sign-up, no limits, and no uploads.</p></div><div class="faq-item"><h3>Does it verify the token signature?</h3><p>No. This tool only decodes the header and payload for inspection. It does not verify the signature, so never trust claims from an unverified token.</p></div><div class="faq-item"><h3>What do exp and iat mean?</h3><p>exp is the expiration time and iat is the issued-at time, both stored as Unix epoch seconds. The tool converts them to readable dates and flags expired tokens.</p></div><div class="faq-item"><h3>Why does my token fail to decode?</h3><p>A valid JWT has three Base64URL parts separated by dots. Truncated tokens, extra whitespace inside the token, or encrypted JWE tokens cannot be decoded this way.</p></div>
+    </section>
+    <section class="content-card">
+      <h2>Related Tools</h2>
+      <div class="related-links"><a class="related-chip" href="../json-formatter/">JSON Formatter &amp; Validator</a><a class="related-chip" href="../json-to-csv/">JSON to CSV Converter</a><a class="related-chip" href="../csv-to-json/">CSV to JSON Converter</a><a class="related-chip" href="../base64-encode-decode/">Base64 Encoder &amp; Decoder</a><a class="related-chip" href="../url-encode-decode/">URL Encoder &amp; Decoder</a><a class="related-chip" href="../unix-timestamp-converter/">Unix Timestamp Converter</a></div>
+    </section>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 LocalBox Tools. All tools run 100% locally in your browser.</div>
+      <div>
+        <a href="../../about/">About</a> &middot;
+        <a href="../../privacy/">Privacy Policy</a> &middot;
+        <a href="../../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/tools.js" defer></script>
+</body>
+</html>
