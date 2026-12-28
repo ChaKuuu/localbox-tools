@@ -268,5 +268,77 @@
       ["Does it support 3-digit shorthand HEX like #f60?", "Yes. Both 3-digit and 6-digit HEX codes are parsed automatically."],
       ["Can I pick a color visually?", "Yes. Use the built-in color swatch picker to adjust colors and copy CSS snippets."]
     ]
+  },
+  {
+    "slug": "jwt-decoder",
+    "category": "Developer & Data",
+    "engine": "jwt_decoder",
+    "config": {},
+    "name": "JWT Decoder",
+    "title": "JWT Decoder — Decode Token Header & Payload Locally",
+    "description": "Decode JWT header and payload locally in your browser. Free, no upload — your token never leaves this tab. Shows expiry at a glance.",
+    "keywords": "jwt decoder, decode jwt token, jwt payload viewer, jwt expiry checker, offline jwt tool",
+    "intro": "Paste a JSON Web Token to inspect its header and payload claims, including issued-at and expiry times, without sending the token anywhere.",
+    "faqs": [
+      ["Is my token uploaded to a server?", "No. Decoding runs 100% locally in your browser with Base64URL decoding. Your token never leaves this tab."],
+      ["Is this JWT decoder free?", "Yes, completely free with no sign-up, no limits, and no uploads."],
+      ["Does it verify the token signature?", "No. This tool only decodes the header and payload for inspection. It does not verify the signature, so never trust claims from an unverified token."],
+      ["What do exp and iat mean?", "exp is the expiration time and iat is the issued-at time, both stored as Unix epoch seconds. The tool converts them to readable dates and flags expired tokens."],
+      ["Why does my token fail to decode?", "A valid JWT has three Base64URL parts separated by dots. Truncated tokens, extra whitespace inside the token, or encrypted JWE tokens cannot be decoded this way."]
+    ]
+  },
+  {
+    "slug": "remove-duplicate-lines",
+    "category": "Security & Text",
+    "engine": "remove_dup_lines",
+    "config": {},
+    "name": "Remove Duplicate Lines",
+    "title": "Remove Duplicate Lines — Dedupe Text Lists Instantly",
+    "description": "Remove duplicate lines from any text list instantly in your browser. Free, no upload, keeps first occurrence order. Copy clean results.",
+    "keywords": "remove duplicate lines, dedupe text list, unique lines online, remove duplicates from text",
+    "intro": "Clean up email lists, keyword lists, log output, and copied tables by removing repeated lines while keeping the original order.",
+    "faqs": [
+      ["Is my text uploaded to a server?", "No. Deduplication runs 100% locally in your browser. Your text never leaves your device."],
+      ["Is this duplicate line remover free?", "Yes, completely free with no sign-up, no line limits, and no uploads."],
+      ["Does it keep the original order?", "Yes. The first occurrence of each line is kept and later duplicates are removed, so the remaining order matches your input."],
+      ["Can it ignore letter case when comparing lines?", "Yes. Enable the ignore-case option so lines like Apple and apple count as duplicates. You can also drop blank lines at the same time."],
+      ["How large a list can I process?", "Because everything runs in browser memory, lists with tens of thousands of lines deduplicate instantly."]
+    ]
+  },
+  {
+    "slug": "lorem-ipsum-generator",
+    "category": "Security & Text",
+    "engine": "lorem_ipsum",
+    "config": {},
+    "name": "Lorem Ipsum Generator",
+    "title": "Lorem Ipsum Generator — Placeholder Text by Paragraph or Word",
+    "description": "Generate Lorem ipsum placeholder text by paragraphs, sentences, or words. Free, no upload, one-click copy for mockups and layouts.",
+    "keywords": "lorem ipsum generator, placeholder text generator, dummy text, filler text online",
+    "intro": "Generate classic Lorem ipsum dummy text for website mockups, app wireframes, and print layouts in exactly the amount you need.",
+    "faqs": [
+      ["Is any text uploaded to a server?", "No. The placeholder text is generated 100% locally in your browser with zero network requests."],
+      ["Is this Lorem ipsum generator free?", "Yes, completely free with no sign-up and no limits on how much text you generate."],
+      ["Can I generate an exact number of words?", "Yes. Switch to Words mode and enter a count to get precisely that many words, or use Sentences and Paragraphs mode for natural blocks."],
+      ["Why use Lorem ipsum instead of real copy?", "Placeholder text lets you judge layout, typography, and spacing without being distracted by reading the content."],
+      ["Does the text start with Lorem ipsum dolor sit amet?", "Yes. Paragraph mode starts with the classic opening line, just like traditional typesetting samples."]
+    ]
+  },
+  {
+    "slug": "favicon-generator",
+    "category": "Design & Web",
+    "engine": "favicon_gen",
+    "config": {},
+    "name": "Favicon Generator",
+    "title": "Favicon Generator — Make 16 to 180px PNG Icons Locally",
+    "description": "Turn any image into 16, 32, 48, and 180px PNG favicons locally in your browser. Free, no upload — your logo never leaves your device.",
+    "keywords": "favicon generator, create favicon from image, png favicon sizes, apple touch icon generator",
+    "intro": "Upload a logo or icon image and instantly generate the standard favicon sizes — 16, 32, 48, and 180 pixels — as downloadable PNG files.",
+    "faqs": [
+      ["Is my logo uploaded to a server?", "No. Resizing runs 100% locally in your browser using Canvas. Your image never leaves your device."],
+      ["Is this favicon generator free?", "Yes, completely free with no sign-up, no watermark, and no uploads."],
+      ["Which favicon sizes do I get?", "You get 16x16, 32x32, and 48x48 PNGs for browser tabs and shortcuts, plus a 180x180 PNG for Apple touch icons."],
+      ["What source image works best?", "A square PNG or JPG of at least 180x180 pixels with simple shapes and strong contrast stays readable at tiny sizes. Non-square images are center-cropped."],
+      ["How do I add the favicon to my website?", "Download the sizes you need, place them in your site root, and reference them with link rel icon tags in your HTML head."]
+    ]
   }
 ]
